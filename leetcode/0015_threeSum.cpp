@@ -131,6 +131,39 @@ public:
 
 };
 
+/*
+// solution 4: 二分
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+
+        vector<vector<int>> res; 
+        int len = nums.size();
+        for (int i = 0; i < len && nums[i] <= 0; nextIdx(nums, i)) {
+            for (int j = i + 1; j < len && nums[i] + nums[j] <= 0; nextIdx(nums, j)) {
+                int t = -(nums[i] + nums[j]), l = j + 1, r = len - 1;
+                while (l <= r) {
+                    int mid = l + (r - l) / 2;
+                    if (nums[mid] == t) {
+                        res.push_back({nums[i], nums[j], t});
+                        break;
+                    } else if (nums[mid] < t) l = mid + 1;
+                    else r = mid - 1; 
+                }
+            }
+        } 
+        return res;
+    }
+
+    void nextIdx(vector<int> &nums, int &idx) {
+        int t = idx++;
+        while (idx < nums.size() && nums[idx] == nums[t]) ++idx;
+    }
+};
+*/
+
+
 int main(int argc, char *argv[]) {
 	Solution obj;	
 	vector<int>vec({});
